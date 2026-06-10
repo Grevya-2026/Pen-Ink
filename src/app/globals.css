@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    /* faint paper grain via layered radial dots */
+    background-image: radial-gradient(
+      rgba(27, 26, 34, 0.022) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+  ::selection {
+    @apply bg-accent/15;
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display), Georgia, serif;
+    @apply tracking-tight;
+  }
+
+  /* Buttons — ink primary on paper reads premium, not generic-blue */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-paper hover:bg-ink/90 hover:-translate-y-px shadow-soft;
+  }
+  .btn-secondary {
+    @apply btn bg-surface text-ink ring-1 ring-inset ring-line hover:ring-ink/30 hover:-translate-y-px;
+  }
+  .btn-ghost {
+    @apply btn text-ink-soft hover:text-ink hover:bg-ink/5;
+  }
+  .btn-danger {
+    @apply btn text-red-700 ring-1 ring-inset ring-red-200 hover:bg-red-50;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink shadow-sm transition placeholder:text-ink-faint focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent;
+  }
+  .label {
+    @apply block text-xs font-semibold uppercase tracking-wider text-ink-soft mb-1.5;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-line bg-surface shadow-soft;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+
+  /* Animated ink underline used under the wordmark */
+  .ink-underline {
+    @apply relative;
+  }
+  .ink-underline::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-0 right-0 h-[2px] origin-left rounded-full bg-accent;
+    animation: draw-line 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  }
+}
